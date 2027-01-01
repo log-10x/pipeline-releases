@@ -17,8 +17,8 @@
 # ---
 #
 # This installation script is open source under Apache 2.0.
-# The Log10x software it installs is proprietary and requires a commercial
-# license for production use. See https://log10x.com/pricing
+# The Log10x engine is free on up to 10 nodes with no licence token, and
+# priced per node above that. https://www.log10x.com/pricing
 
 # Piped into sh (dash on Debian and Ubuntu), the [[ ]] tests below fail and the
 # OS check reports a supported distribution as unsupported. Stop with the
@@ -145,7 +145,7 @@ TENX_VERSION=$VERSION
 #   - the Homebrew cask/formula URLs in log-10x/homebrew-tap
 #
 # So: flavor names are the vocabulary users type, PACKAGE_ID is the wire format.
-# See FLAVORS.md for the full mapping across all five vocabularies.
+# See README.md.
 #
 # runtime and runtime-jvm share PACKAGE_ID 'edge': they are the same capability
 # set, packaged twice from the same release. The native binary is
@@ -276,8 +276,9 @@ INSTALL_CMD=""
 #
 # The literal `tenx-edge-` / `${TENX_FLAVOR}` tokens below are PACKAGE_ID, not
 # the flavor name. They must keep matching the assets that log-10x/engine's
-# release job actually uploads. If those asset names ever change, everything in
-# the "Lockstep" list in FLAVORS.md changes with them, in the same release.
+# release job actually uploads. If those asset names ever change,
+# install.ps1, log-10x/homebrew-tap and log-10x/docker-images change with them,
+# in the same release.
 if [ "$FLAVOR" == "runtime" ]; then
 	if [ "$OS" == "macos" ]; then
 		if [[ "$ARCH" == "x86_64" ]]; then
