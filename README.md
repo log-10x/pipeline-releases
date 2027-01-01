@@ -14,7 +14,7 @@ Linux and macOS:
 curl -fsSL https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.sh | bash
 ```
 
-Windows, in PowerShell:
+Windows, in PowerShell opened as Administrator:
 
 ```powershell
 irm https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.ps1 | iex
@@ -23,12 +23,13 @@ irm https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.ps1
 macOS with Homebrew:
 
 ```sh
+brew trust log-10x/tap
 brew install log-10x/tap/log10x
 ```
 
-Linux needs glibc 2.17 or newer. On Alpine, run 10x in a glibc container such as the `log10x/edge-10x` image.
+On Linux, the runtime build needs glibc 2.17 or newer. On Alpine, run 10x in a glibc container such as the `log10x/edge-10x` image.
 
-Next: [run the engine on a local log file](https://doc.log10x.com/engine/launcher/dev/), or read the [installation instructions](https://doc.log10x.com/install/) for each platform. Every file is on the [releases page](https://github.com/log-10x/pipeline-releases/releases/latest).
+Next: [run the engine on a local log file](https://doc.log10x.com/engine/launcher/dev/), or read the [installation instructions](https://doc.log10x.com/install/) for each platform. Linux and Windows files are on the [releases page](https://github.com/log-10x/pipeline-releases/releases/latest).
 
 ## Choose a build
 

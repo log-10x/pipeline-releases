@@ -16,15 +16,15 @@
 # ---
 #
 # This installation script is open source under Apache 2.0.
-# The Log10x software it installs is proprietary and requires a commercial
-# license for production use. Visit https://log10x.com/pricing for details.
+# The Log10x engine is free on up to 10 nodes with no licence token, and
+# priced per node above that. https://www.log10x.com/pricing
 #
 # Log10x Installer for Windows
 # Usage: irm https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.ps1 | iex
 #
 # Options (set as environment variables before running):
 #   $env:TENX_VERSION  = "1.0.0"         # specific version (default: latest)
-#   $env:TENX_FLAVOR   = "runtime-jvm"   # runtime-jvm (default) or compiler. See FLAVORS.md.
+#   $env:TENX_FLAVOR   = "runtime-jvm"   # runtime-jvm (default) or compiler. See README.md.
 #   $env:TENX_NO_CONFIG = "true"         # skip config download
 #   $env:TENX_PRINT_ARTIFACT = "true"    # resolve the MSI, print it, install nothing
 #
@@ -77,7 +77,7 @@ $Repo = "log-10x/pipeline-releases"
 # 2. MAPPING. $PackageId is the release-asset and on-disk token, and it is
 #    deliberately NOT the flavor name: the MSI is tenx-cloud-<v>.msi and it
 #    installs to "C:\Program Files\tenx-cloud" whatever the flag is called.
-#    See FLAVORS.md.
+#    See README.md.
 switch ($RequestedFlavor) {
     "compiler" { $Flavor = "compiler"; $PackageId = "cloud"; break }
     "cloud"    {
