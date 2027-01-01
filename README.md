@@ -1,63 +1,81 @@
 # Log10x Pipeline Releases
 
-This repository hosts the public releases of [Log10x](https://www.log10x.com/?utm_source=github&utm_medium=readme&utm_campaign=pipeline-releases&utm_content=hero).
-
-Log10x is an **Observability runtime**, it is to log/trace data what Chrome V8 is to JavaScript:
-an engine for dynamically optimizing execution with the goal improving performance and reducing the cost of data processing.
-
-## Latest Release
-
-You can download the latest version of the project from the [releases page](https://github.com/log-10x/pipeline-releases/releases/latest).
-
 [![Latest Release](https://img.shields.io/github/v/release/log-10x/pipeline-releases?label=Latest%20Release)](https://github.com/log-10x/pipeline-releases/releases/latest)
 
-## How to Use
+Public releases of [Log10x](https://www.log10x.com/?utm_source=github&utm_medium=readme&utm_campaign=pipeline-releases&utm_content=hero).
 
-Visit our [installation instructions](https://doc.log10x.com/install/) for details on how to install and use Log10x, or jump straight to the [Dev App](https://doc.log10x.com/apps/dev/run/).
+Log10x cuts log costs before logs reach Splunk, Elastic, Datadog or CloudWatch. It makes events smaller on Splunk and self-managed Elasticsearch, and routes chosen lines to cheaper storage.
 
-## Flavors
+## Install
 
-Two axes: what the build can do, and how it executes.
-
-| | JVM | native |
-|---|---|---|
-| **compile + run** | `compiler` | impossible, a native image cannot load classes it compiles |
-| **run only** | `runtime-jvm` | `runtime` |
+Linux and macOS:
 
 ```sh
-# the native binary: Reporter, Receiver, Retriever, MCP, CLI  (default)
-curl .../install.sh | bash -s -- --flavor runtime
+curl -fsSL https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.sh | bash
+```
 
-# the same capabilities on a bundled JRE, as .deb / .rpm
-curl .../install.sh | bash -s -- --flavor runtime-jvm
+Windows, in PowerShell:
 
-# everything above, plus generate / compile / link
-curl .../install.sh | bash -s -- --flavor compiler
+```powershell
+irm https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.ps1 | iex
+```
 
-# the macOS .dmg flavors come from the tap, not from install.sh
+macOS with Homebrew:
+
+```sh
+brew install log-10x/tap/log10x
+```
+
+Linux needs glibc 2.17 or newer. On Alpine, run 10x in a glibc container such as the `log10x/edge-10x` image.
+
+Next: [run the engine on a local log file](https://doc.log10x.com/engine/launcher/dev/), or read the [installation instructions](https://doc.log10x.com/install/) for each platform. Every file is on the [releases page](https://github.com/log-10x/pipeline-releases/releases/latest).
+
+## Choose a build
+
+| Flavor | What it does | Default on |
+|---|---|---|
+| `runtime` | Runs the Reporter, Receiver, Retriever, MCP server and CLI as a native binary | Linux, macOS |
+| `runtime-jvm` | Runs the same apps on a bundled Java runtime | Windows |
+| `compiler` | Adds `generate`, compile and link | |
+
+On Linux, pass the flavor to the script:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/log-10x/pipeline-releases/main/install.sh | bash -s -- --flavor compiler
+```
+
+On Windows, set it before running `install.ps1`:
+
+```powershell
+$env:TENX_FLAVOR = "compiler"
+```
+
+On macOS, the compiler comes from Homebrew:
+
+```sh
 brew install --cask log-10x/tap/log10x-cloud
 ```
 
-Windows has no native image, so `install.ps1` offers `runtime-jvm` (default) and
-`compiler`.
+<details>
+<summary>File names, for scripted downloads</summary>
 
-`cloud`, `native` and `edge` are the old names for `compiler`, `runtime` and
-`runtime-jvm`. All three still work, with a note on stderr.
+| Flavor | Linux | Windows | Installs to |
+|---|---|---|---|
+| `runtime` | `tenx-edge-<version>-{amd64,aarch64}-native` | | `/opt/tenx-edge` |
+| `runtime-jvm` | `tenx-edge_<version>_{amd64,arm64}.deb`, `tenx-edge-<version>-1.{x86_64,aarch64}.rpm` | `tenx-edge-<version>.msi` | `/opt/tenx-edge`, `C:\Program Files\tenx-edge` |
+| `compiler` | `tenx-cloud_<version>_{amd64,arm64}.deb`, `tenx-cloud-<version>-1.{x86_64,aarch64}.rpm` | `tenx-cloud-<version>.msi` | `/opt/tenx-cloud`, `C:\Program Files\tenx-cloud` |
 
-Flavor names are not the same strings as the file names. See [FLAVORS.md](FLAVORS.md)
-for the mapping, and for the list of patterns that must change together if a
-release asset is ever renamed.
+`install.sh --print-artifact` prints the file an install would download and installs nothing.
+
+</details>
 
 ## License
 
+The Log10x engine is free on up to 10 nodes with no licence token, and priced per node above that. [Pricing](https://www.log10x.com/pricing)
+
 | Component | License |
 |-----------|---------|
-| `install.sh` (Linux installation script) | Apache 2.0 (open source) |
-| `install.ps1` (Windows installation script) | Apache 2.0 (open source) |
-| Log10x binaries and runtime | Proprietary (commercial license required) |
+| `install.sh` and `install.ps1` | Apache 2.0 (open source) |
+| Log10x binaries and runtime | Proprietary |
 
-The installation scripts are open source — you can freely use, modify, and distribute them.
-
-**The Log10x software it installs requires a commercial license for production use.** Visit [log10x.com/pricing](https://www.log10x.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=pipeline-releases&utm_content=inline) for licensing options, or contact sales@log10x.com for enterprise inquiries.
-
-See [LICENSE](LICENSE) for the proprietary license terms that apply to Log10x binaries. Each release includes a `LICENSE.txt` file that is automatically installed during installation, to `/opt/tenx-edge/LICENSE` for the runtime and `/opt/tenx-cloud/LICENSE` for the compiler ([why the paths keep the old names](FLAVORS.md#flavor-names-vs-package-ids)).
+See [LICENSE](LICENSE) for the proprietary license terms that apply to Log10x binaries. Each release includes a `LICENSE.txt` file that is automatically installed during installation, to `/opt/tenx-edge/LICENSE` for the runtime and `/opt/tenx-cloud/LICENSE` for the compiler.
